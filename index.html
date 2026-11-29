@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FEF7FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Suivi personnel d'objectifs, pensé pour les cerveaux TDAH et neurodivergents.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Objectifs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Cap Objectifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=add,arrow_back,check,close,delete,directions_car,directions_run,edit,emoji_events,expand_more,favorite,flag,home,landscape,menu_book,pause,play_arrow,push_pin,savings,settings,spa,star,undo,work&display=block">
+<style>
+/* Material Design 3. Mobile : barre d'app, cartes tonales, bouton flottant, barre de navigation en bas. Ordi : rail à gauche.
+   Une couleur par catégorie d'objectif pour le reconnaître d'un coup d'œil. */
+:root{
+  --primary:#6750A4; --on-primary:#ffffff; --primary-container:#EADDFF; --on-primary-container:#21005D;
+  --secondary-container:#E8DEF8; --on-secondary-container:#1D192B;
+  --tertiary:#7D5260; --tertiary-container:#FFD8E4; --on-tertiary-container:#31111D;
+  --surface:#FEF7FF; --surface-low:#F7F2FA; --surface-cont:#F3EDF7; --surface-high:#ECE6F0; --surface-highest:#E6E0E9;
+  --on-surface:#1D1B20; --on-surface-variant:#49454F; --outline:#79747E; --outline-variant:#CAC4D0;
+  --inverse-surface:#322F35; --inverse-on-surface:#F5EFF7; --inverse-primary:#D0BCFF;
+  --error:#B3261E; --warn:#7A5900; --warn-container:#FFDF9E; --ok:#2E6A44;
+  --mark:#B85C00;
+  --g0:#2E6A44; --g0c:#B1F1C1; --g0o:#00210E;
+  --g1:#3A5BA9; --g1c:#DAE2FF; --g1o:#001946;
+  --g2:#8B5000; --g2c:#FFDCBE; --g2o:#2C1600;
+  --g3:#9C3F6B; --g3c:#FFD8E7; --g3o:#3D0024;
+  --g4:#6750A4; --g4c:#EADDFF; --g4o:#21005D;
+  --g5:#006A6A; --g5c:#9CF1F0; --g5o:#002020;
+  --font:"Roboto Flex",Roboto,ui-sans-serif,system-ui,sans-serif;
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:28px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --primary:#D0BCFF; --on-primary:#381E72; --primary-container:#4F378B; --on-primary-container:#EADDFF;
+  --secondary-container:#4A4458; --on-secondary-container:#E8DEF8;
+  --tertiary:#EFB8C8; --tertiary-container:#633B48; --on-tertiary-container:#FFD8E4;
+  --surface:#141218; --surface-low:#1D1B20; --surface-cont:#211F26; --surface-high:#2B2930; --surface-highest:#36343B;
+  --on-surface:#E6E0E9; --on-surface-variant:#CAC4D0; --outline:#938F99; --outline-variant:#49454F;
+  --inverse-surface:#E6E0E9; --inverse-on-surface:#322F35; --inverse-primary:#6750A4;
+  --error:#F2B8B5; --warn:#F5C25B; --warn-container:#5C4300; --ok:#95D5A6; --mark:#FFB870;
+  --g0:#95D5A6; --g0c:#0F5130; --g0o:#B1F1C1; --g1:#B1C5FF; --g1c:#1F428F; --g1o:#DAE2FF;
+  --g2:#FFB870; --g2c:#6A3C00; --g2o:#FFDCBE; --g3:#FFAFD1; --g3c:#7E2853; --g3o:#FFD8E7;
+  --g4:#D0BCFF; --g4c:#4F378B; --g4o:#EADDFF; --g5:#80D5D4; --g5c:#004F4F; --g5o:#9CF1F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --primary:#D0BCFF; --on-primary:#381E72; --primary-container:#4F378B; --on-primary-container:#EADDFF;
+  --secondary-container:#4A4458; --on-secondary-container:#E8DEF8;
+  --tertiary:#EFB8C8; --tertiary-container:#633B48; --on-tertiary-container:#FFD8E4;
+  --surface:#141218; --surface-low:#1D1B20; --surface-cont:#211F26; --surface-high:#2B2930; --surface-highest:#36343B;
+  --on-surface:#E6E0E9; --on-surface-variant:#CAC4D0; --outline:#938F99; --outline-variant:#49454F;
+  --inverse-surface:#E6E0E9; --inverse-on-surface:#322F35; --inverse-primary:#6750A4;
+  --error:#F2B8B5; --warn:#F5C25B; --warn-container:#5C4300; --ok:#95D5A6; --mark:#FFB870;
+  --g0:#95D5A6; --g0c:#0F5130; --g0o:#B1F1C1; --g1:#B1C5FF; --g1c:#1F428F; --g1o:#DAE2FF;
+  --g2:#FFB870; --g2c:#6A3C00; --g2o:#FFDCBE; --g3:#FFAFD1; --g3c:#7E2853; --g3o:#FFD8E7;
+  --g4:#D0BCFF; --g4c:#4F378B; --g4o:#EADDFF; --g5:#80D5D4; --g5c:#004F4F; --g5o:#9CF1F0; color-scheme:dark}
+.c0{--g:var(--g0);--gc:var(--g0c);--go:var(--g0o)} .c1{--g:var(--g1);--gc:var(--g1c);--go:var(--g1o)}
+.c2{--g:var(--g2);--gc:var(--g2c);--go:var(--g2o)} .c3{--g:var(--g3);--gc:var(--g3c);--go:var(--g3o)}
+.c4{--g:var(--g4);--gc:var(--g4c);--go:var(--g4o)} .c5{--g:var(--g5);--gc:var(--g5c);--go:var(--g5o)}
+html{font-size:16px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html.big{font-size:18.5px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--surface);color:var(--on-surface);font-family:var(--font);font-size:1rem;line-height:1.5;letter-spacing:.01em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance;letter-spacing:0}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:1.5rem;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;width:1em;overflow:hidden;flex-shrink:0}
+.ms.fill{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+
+/* boutons */
+.btn{font:500 .875rem var(--font);letter-spacing:.01em;border:0;border-radius:999px;min-height:40px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap;text-decoration:none}
+.btn::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .15s;pointer-events:none}
+.btn:hover::after{opacity:.08} .btn:active::after{opacity:.12}
+.btn .ms{font-size:1.125rem}
+.filled{background:var(--primary);color:var(--on-primary)}
+.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.outlined{background:transparent;color:var(--primary);border:1px solid var(--outline)}
+.text{background:transparent;color:var(--primary);padding:0 12px}
+.danger{background:transparent;color:var(--error);padding:0 12px}
+.gfilled{background:var(--g);color:var(--surface)}
+.gtonal{background:var(--surface);color:var(--g)}
+.small{min-height:32px;padding:0 14px;font-size:.8125rem}
+.icon-btn{width:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;color:var(--on-surface-variant)}
+.icon-btn .ms{font-size:1.5rem}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible,.navi:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+input,select,textarea{font:1rem var(--font);color:var(--on-surface);background:var(--surface-highest);border:0;border-bottom:1px solid var(--on-surface-variant);border-radius:4px 4px 0 0;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{border-bottom:2px solid var(--primary);outline:none}
+
+/* structure */
+.shell{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:4px 140px;max-width:1040px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px}
+.topbar h1{font-size:1.75rem;font-weight:500}
+.topbar p{margin:0;color:var(--on-surface-variant);font-size:.875rem}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface-cont);display:flex;justify-content:space-around;padding:12px max(8px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.navi{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;font-weight:500;color:var(--on-surface-variant);min-width:72px;position:relative}
+.navi .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+.navi[aria-current="page"]{color:var(--on-surface)}
+.navi[aria-current="page"] .pill{background:var(--secondary-container);color:var(--on-secondary-container)}
+.navi[aria-current="page"] .ms{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.navi .badge{position:absolute;top:-2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--error);color:var(--surface);font-size:.6875rem;line-height:16px;text-align:center}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:7;min-height:56px;border-radius:16px;padding:0 20px 0 16px;background:var(--primary-container);color:var(--on-primary-container);box-shadow:0 3px 6px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.12);font-size:.9375rem}
+.fab .ms{font-size:1.5rem}
+@media (min-width:840px){
+  .navbar{top:0;bottom:0;right:auto;width:96px;flex-direction:column;justify-content:flex-start;gap:16px;padding:100px 0 0 env(safe-area-inset-left,0px)}
+  .shell{padding-left:calc(96px + 32px + env(safe-area-inset-left,0px));padding-right:32px;padding-bottom:48px;max-width:1140px}
+  .fab{right:auto;left:calc(16px + env(safe-area-inset-left,0px));top:calc(20px + env(safe-area-inset-top,0px));bottom:auto;width:64px;padding:0;justify-content:center}
+  .fab .lbl{display:none}
+  .sherpa-mode .shell{padding-left:max(32px,env(safe-area-inset-left,0px))}
+}
+
+/* cartes et blocs communs */
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface-cont);border-radius:var(--r-xl);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:1rem;font-weight:600}
+.gcard{background:var(--gc);color:var(--go);border-radius:var(--r-xl);padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.head{display:flex;gap:12px;align-items:center;min-width:0}
+.head>div{min-width:0}
+.gicon{width:48px;height:48px;border-radius:var(--r-l);background:var(--g);color:var(--gc);display:grid;place-items:center;flex-shrink:0}
+.gicon .ms{font-size:1.75rem;font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.gicon.sm{width:40px;height:40px;border-radius:12px} .gicon.sm .ms{font-size:1.375rem}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow .ms{font-size:1.125rem}
+.why{margin:0;opacity:.85;font-style:italic;overflow-wrap:anywhere}
+.note{font-size:.8125rem;color:var(--on-surface-variant);margin:0}
+.gcard .note{color:inherit;opacity:.8}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row-actions form{display:flex;gap:8px;align-items:center;flex:1;min-width:200px}
+.row-actions input{flex:1;min-width:0;width:auto}
+.section-title{font-size:.875rem;font-weight:600;color:var(--on-surface-variant);margin:10px 4px 0}
+.chipstat{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;border-radius:var(--r-s);padding:3px 10px;white-space:nowrap}
+.chipstat.ok{background:var(--g0c);color:var(--g0o)} .chipstat.warn{background:var(--warn-container);color:var(--warn)}
+.chipstat.none,.chipstat.pause{background:var(--surface-highest);color:var(--on-surface-variant)} .chipstat.done{background:var(--g);color:var(--gc)}
+.gcard .chipstat.none,.gcard .chipstat.pause{background:var(--surface);color:var(--on-surface-variant)}
+/* progression linéaire MD3 + repère du jour */
+.prog{position:relative;display:flex;align-items:center;gap:4px;height:8px}
+.prog i{height:8px;border-radius:4px;background:var(--g,var(--primary));flex:0 0 auto;transition:width .4s}
+.prog s{height:8px;border-radius:4px;background:color-mix(in srgb,var(--g,var(--primary)) 26%,var(--surface));flex:1}
+.prog u{position:absolute;top:-5px;bottom:-5px;width:4px;border-radius:2px;background:var(--mark);box-shadow:0 0 0 2px var(--surface)}
+.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8125rem;font-weight:500;margin-top:8px}
+.legend .sw{display:inline-block;width:4px;height:12px;border-radius:2px;background:var(--mark);vertical-align:-1px;margin-right:6px}
+.nextbox{background:var(--surface);color:var(--on-surface);border-radius:var(--r-l);padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.nextbox>.ms{color:var(--g,var(--primary));font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.nextbox>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.nextbox small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--on-surface-variant)}
+.nextbox .txt{font-weight:500;overflow-wrap:anywhere}
+.adjust{background:var(--warn-container);color:var(--warn);border-radius:var(--r-l);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.adjust .btn{background:var(--surface);color:var(--on-surface)}
+
+/* bannière, progression */
+.banner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tertiary-container);color:var(--on-tertiary-container);border-radius:var(--r-l);padding:12px 16px;font-size:.875rem}
+.banner .btn{min-height:32px}
+details.stats{background:var(--surface-cont);border-radius:var(--r-xl);overflow:hidden}
+details.stats summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+details.stats summary::-webkit-details-marker{display:none}
+details.stats summary .meta{font-weight:400;color:var(--on-surface-variant);font-size:.875rem;display:flex;gap:4px;align-items:center}
+details.stats summary .ms{transition:transform .2s}
+details.stats[open] summary .ms{transform:rotate(180deg)}
+.tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 12px}
+.tiles4 div{background:var(--surface);border-radius:var(--r-l);padding:12px 14px}
+.tiles4 b{display:block;font-size:1.625rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.tiles4 span{font-size:.75rem;color:var(--on-surface-variant)}
+@media (max-width:560px){.tiles4{grid-template-columns:repeat(2,1fr)}}
+
+/* tuiles objectifs */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface-cont);border-radius:var(--r-xl);padding:16px 18px;display:flex;flex-direction:column;gap:12px;transition:background .15s}
+.tile:hover{background:var(--surface-high)}
+.tile .t{font-size:1.0625rem;font-weight:500;overflow-wrap:anywhere}
+.tile .m{font-size:.8125rem;color:var(--on-surface-variant);display:flex;gap:4px 10px;flex-wrap:wrap}
+.tile .nx{font-size:.875rem;display:flex;gap:6px;align-items:flex-start;overflow-wrap:anywhere}
+.tile .nx .ms{font-size:1.125rem;color:var(--g)}
+.tile.paused{opacity:.75}
+.tile.win{background:var(--gc);color:var(--go)}
+.tile.win .m{color:inherit;opacity:.8}
+.empty{text-align:center;padding:32px 20px;background:var(--surface-cont);border-radius:var(--r-xl);display:flex;flex-direction:column;gap:14px;align-items:center;color:var(--on-surface-variant)}
+.empty h2{color:var(--on-surface);font-size:1.375rem}
+.empty .avatar{width:64px;height:64px}
+.empty .avatar .ms{font-size:2rem}
+
+/* page objectif */
+.page{max-width:760px;margin:0 auto}
+.page .hero h1{font-size:1.75rem;font-weight:500;overflow-wrap:anywhere}
+.big-num{font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.big-num small{font-size:1rem;font-weight:500;color:var(--on-surface-variant)}
+.check{display:flex;gap:12px;align-items:center;cursor:pointer;padding:6px 0;overflow-wrap:anywhere}
+.check input{width:22px;height:22px;accent-color:var(--g,var(--primary));flex-shrink:0;padding:0}
+.check.first{font-weight:600}
+.check .tag{margin-left:auto;font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--gc);color:var(--go);border-radius:var(--r-s);padding:2px 8px;white-space:nowrap}
+.check .ck{text-decoration:line-through;color:var(--on-surface-variant)}
+.smart-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.smart-list li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:var(--r-m);background:var(--surface)}
+.smart-list b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.875rem;background:var(--surface-high);color:var(--g,var(--primary));transition:background .3s,color .3s}
+.smart-list li.on b{background:var(--g,var(--primary));color:var(--gc,var(--on-primary))}
+.smart-list span{overflow-wrap:anywhere;min-width:0;font-size:.9375rem}
+.smart-list small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--on-surface-variant)}
+.hist{display:flex;flex-direction:column;gap:2px}
+.hist div{display:flex;gap:10px;align-items:center;font-size:.875rem;padding:4px 0}
+.hist div>.ms{font-size:1.125rem;color:var(--g,var(--primary))}
+.hist .d{color:var(--on-surface-variant);min-width:6.5em;font-variant-numeric:tabular-nums}
+.hist .w{flex:1;min-width:0;overflow-wrap:anywhere}
+.hist .icon-btn{width:32px;min-height:32px}
+.hist .icon-btn .ms{font-size:1.125rem}
+
+/* Sherpa */
+.sherpa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.s-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--tertiary-container);color:var(--on-tertiary-container);display:grid;place-items:center;flex-shrink:0}
+.who strong{font-size:1.125rem;font-weight:600;display:block;line-height:1.2}
+.who small{color:var(--on-surface-variant);font-size:.8125rem}
+.chat{display:flex;flex-direction:column;gap:10px;min-width:0}
+.msg{max-width:86%;padding:12px 16px;border-radius:20px;overflow-wrap:anywhere}
+.msg.bot{background:var(--surface-high);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--primary);color:var(--on-primary);border-bottom-right-radius:6px;align-self:flex-end}
+.smart{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;letter-spacing:.06em;color:var(--on-tertiary-container);background:var(--tertiary-container);border-radius:999px;padding:2px 10px 2px 3px;margin-bottom:6px}
+.smart b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tertiary);color:var(--surface);font-size:.75rem}
+.typing{display:inline-flex;gap:5px;padding:16px 18px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--on-surface-variant);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.answer{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 .875rem var(--font);min-height:36px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--outline-variant);color:var(--on-surface);background:var(--surface-low);border-radius:var(--r-s);padding:4px 14px;cursor:pointer;text-align:left}
+.chip:hover{background:var(--secondary-container);border-color:var(--secondary-container)}
+.answer form{display:flex;gap:8px;align-items:center}
+.answer form input{flex:1;min-width:0}
+.plan{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:10px}
+.plan-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ptab{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:500;border-radius:var(--r-s);padding:4px 12px 4px 8px;background:var(--gc);color:var(--go);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptab .ms{font-size:1.125rem}
+.ptab.cur{outline:2px solid var(--g)}
+.pcard{background:var(--gc,var(--surface-cont));color:var(--go,var(--on-surface));border-radius:var(--r-xl);padding:20px 22px;display:flex;flex-direction:column;gap:14px;transition:background .4s}
+.pcard h2{font-size:1.375rem;overflow-wrap:anywhere}
+.pcard .label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.pcard .smart-list li{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.pcard .smart-list b{background:var(--surface)}
+.ghosttxt{opacity:.6;font-style:italic;font-weight:400}
+.flash{box-shadow:0 0 0 2px var(--g,var(--primary));background:var(--surface)!important}
+.steps-mini{margin:4px 0 0;padding-left:18px}
+.mini{display:none;gap:6px;align-items:center}
+.mini span{font-weight:700;font-size:.8125rem;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--g,var(--primary));transition:background .4s}
+.mini span.on{background:var(--g,var(--primary));color:var(--gc,var(--on-primary))}
+.mini .last{flex:1;min-width:0;font-size:.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;height:auto;background:none;display:block;font-weight:500;color:var(--go,var(--on-surface));border-radius:0}
+.expand{display:none}
+@media (max-width:839px){
+  .sherpa{grid-template-columns:1fr;gap:12px}
+  .s-head{order:-2}
+  .plan{top:env(safe-area-inset-top,0px);order:-1;z-index:3;background:var(--surface);padding-block:4px 8px}
+  .pcard{padding:12px 16px;gap:10px;border-radius:var(--r-l);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .pcard h2{font-size:1.0625rem}
+  .pcard .gicon{width:36px;height:36px;border-radius:12px} .pcard .gicon .ms{font-size:1.375rem}
+  .plan:not(.open) .smart-list,.plan:not(.open) .nextbox,.plan:not(.open) .label{display:none}
+  .mini{display:flex}
+  .expand{display:inline-flex;align-self:flex-start;min-height:32px;padding:0 8px;margin:-4px 0 -4px -8px;color:var(--go,var(--primary))}
+}
+
+/* dialogues MD3 */
+dialog{border:0;border-radius:var(--r-xl);background:var(--surface-high);color:var(--on-surface);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{font-size:1.5rem;font-weight:400}
+.field{display:flex;flex-direction:column;gap:4px}
+.field>span{font-size:.75rem;font-weight:600;color:var(--on-surface-variant);letter-spacing:.04em}
+.field>small{font-size:.75rem;color:var(--on-surface-variant)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:440px){.row2{grid-template-columns:1fr}}
+.more summary{cursor:pointer;font-weight:500;color:var(--primary);padding:4px 0;list-style:none;display:flex;align-items:center;gap:4px}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary .ms{transform:rotate(180deg)}
+.more .inner{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.dlg-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:6px;align-items:center;font-size:.875rem;color:var(--error);flex-wrap:wrap}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;cursor:pointer}
+.switch small{display:block;color:var(--on-surface-variant);font-size:.8125rem}
+.switch input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--surface-highest);border:2px solid var(--outline);position:relative;flex-shrink:0;padding:0;cursor:pointer;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:50%;background:var(--outline);transform:translateY(-50%);transition:all .2s}
+.switch input:checked{background:var(--primary);border-color:var(--primary)}
+.switch input:checked::after{left:24px;width:24px;height:24px;background:var(--on-primary)}
+.choose-list{display:flex;flex-direction:column;gap:6px}
+.choose-list .btn{justify-content:flex-start;border-radius:var(--r-l);min-height:52px;background:var(--surface-cont);color:var(--on-surface)}
+.choose-list .btn[aria-current="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
+.choose-list .btn .gicon{width:32px;height:32px;border-radius:10px} .choose-list .btn .gicon .ms{font-size:1.125rem}
+.snackbar{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--inverse-surface);color:var(--inverse-on-surface);padding:6px 8px 6px 16px;min-height:48px;border-radius:4px;font-size:.875rem;width:max-content;max-width:calc(100vw - 32px);z-index:20;box-shadow:0 3px 6px rgba(0,0,0,.2);display:flex;gap:4px;align-items:center}
+.snackbar span{padding:8px 8px 8px 0}
+.snackbar button{background:transparent;border:0;color:var(--inverse-primary);font:500 .875rem var(--font);border-radius:999px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+@media (min-width:840px){.snackbar{bottom:24px}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Création / modification -->
+<dialog id="dlg">
+  <form id="form" method="dialog" class="dlg">
+    <h2 id="dlgTitle">Nouvel objectif</h2>
+    <label class="field"><span>Objectif</span><input id="fTitle" required maxlength="120" placeholder="Ex. Courir 300 km cette année" autocomplete="off"></label>
+    <div class="row2" id="numFields">
+      <label class="field"><span>Cible (facultatif)</span><input id="fTarget" type="number" step="any" min="0" placeholder="300" inputmode="decimal"></label>
+      <label class="field"><span>Unité</span><input id="fUnit" maxlength="20" placeholder="km, €, livres…"></label>
+    </div>
+    <details class="more" id="more">
+      <summary><span class="ms" aria-hidden="true">expand_more</span>Plus d'options</summary>
+      <div class="inner">
+        <label class="field"><span>Pourquoi c'est important pour moi</span><input id="fWhy" maxlength="160" placeholder="Ex. Me sentir en forme cet été"></label>
+        <label class="field"><span>Prochaine petite action</span><input id="fNext" maxlength="120" placeholder="Ex. Préparer mes chaussures ce soir"><small>Un truc faisable en moins de 15 minutes.</small></label>
+        <div class="row2">
+          <label class="field"><span>Échéance</span><input id="fDue" type="date"></label>
+          <label class="field"><span>Catégorie (couleur)</span>
+            <select id="fCat"><option>Finances</option><option>Apprentissage</option><option>Sport</option><option>Perso</option><option>Carrière</option><option>Santé</option></select>
+          </label>
+        </div>
+        <label class="field"><span>Concrètement (Spécifique)</span><input id="fSpec" maxlength="120" placeholder="Ex. Pour un voyage au Japon"></label>
+        <label class="field" id="startField"><span>Point de départ</span><input id="fStart" type="number" step="any" value="0" inputmode="decimal"><small>Si tu as déjà commencé (ex. 40 km déjà courus).</small></label>
+        <label class="field"><span>Ou suivre par étapes (une par ligne)</span><textarea id="fSteps" rows="4" placeholder="Choisir la formation&#10;S'inscrire&#10;Passer l'examen"></textarea><small>Si tu remplis ça, l'objectif se suit en cochant les étapes.</small></label>
+      </div>
+    </details>
+    <div class="dlg-actions">
+      <div id="delZone"></div>
+      <div class="row-actions">
+        <button class="btn text" type="button" data-close>Annuler</button>
+        <button class="btn filled" type="submit" id="saveBtn">Créer</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Nouvel objectif : avec ou sans Sherpa -->
+<dialog id="newDlg">
+  <div class="dlg">
+    <h2>Nouvel objectif</h2>
+    <div class="choose-list">
+      <button class="btn" type="button" id="newSherpa"><span class="avatar" style="width:32px;height:32px"><span class="ms fill" aria-hidden="true" style="font-size:1.125rem">landscape</span></span>Avec le Sherpa · il te guide pas à pas</button>
+      <button class="btn" type="button" id="newQuick"><span class="ms" aria-hidden="true">edit</span>Rapide · un formulaire court</button>
+    </div>
+    <div class="dlg-actions"><span></span><button class="btn text" type="button" data-close>Annuler</button></div>
+  </div>
+</dialog>
+
+<!-- Objectif du moment -->
+<dialog id="chooseDlg">
+  <div class="dlg">
+    <h2>Sur quoi tu veux avancer ?</h2>
+    <div class="choose-list" id="chooseList"></div>
+    <div class="dlg-actions"><span></span><button class="btn text" type="button" data-close>Fermer</button></div>
+  </div>
+</dialog>
+
+<!-- Réglages -->
+<dialog id="setDlg">
+  <div class="dlg">
+    <h2>Réglages</h2>
+    <label class="switch"><span>Le Sherpa<small>Te guider pour créer un nouvel objectif.</small></span><input type="checkbox" id="optSherpa"></label>
+    <label class="switch"><span>Texte plus grand</span><input type="checkbox" id="optBig"></label>
+    <label class="switch"><span>Mode calme<small>Sans animation ni confettis.</small></span><input type="checkbox" id="optCalm"></label>
+    <label class="field"><span>Thème</span>
+      <select id="optTheme"><option value="">Comme l'appareil</option><option value="light">Clair</option><option value="dark">Sombre</option></select>
+    </label>
+    <label class="switch" id="badgeRow"><span>Pastille sur l'icône<small>Un petit 1 sur l'icône tant que tu n'as pas avancé aujourd'hui sur ton objectif du moment. Pas de notification.</small></span><input type="checkbox" id="optBadge"></label>
+    <div class="field"><span>Sauvegarde</span>
+      <small id="lastExportTxt"></small>
+      <div class="row-actions">
+        <button class="btn tonal small" type="button" id="exportBtn">Exporter</button>
+        <label class="btn outlined small" for="importFile">Importer</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <small>Tes données restent sur cet appareil. Pour les transférer, exporte ici puis importe sur l'autre appareil.</small>
+    </div>
+    <div class="dlg-actions"><span></span><button class="btn filled" type="button" data-close>OK</button></div>
+  </div>
+</dialog>
+
+<canvas id="confetti" hidden></canvas>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const root = $("#root");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY = 864e5;
+const todayISO = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const isoOf = d => new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fmtDate = iso => iso ? new Date(iso + "T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}) : "";
+const fmtLong = iso => iso ? new Date(iso + "T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}) : "";
+const fmtNum = n => (Math.round(n*100)/100).toLocaleString("fr-FR");
+const plural = (n,w,ws) => `${n} ${n>1?(ws||w+"s"):w}`;
+const cap = s => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/(\d) (\d{3})/g,"$1 $2").replace(/ €/g," €");
+const icon = (n, fill) => `<span class="ms${fill?" fill":""}" aria-hidden="true">${n}</span>`;
+const calm = () => settings.calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, calm() ? 0 : ms));
+
+/* Catégories : couleur et icône */
+const CATS = {
+  "Finances":{c:"c0", ic:"savings"}, "Apprentissage":{c:"c1", ic:"menu_book"}, "Sport":{c:"c2", ic:"directions_run"},
+  "Perso":{c:"c3", ic:"favorite"}, "Carrière":{c:"c4", ic:"work"}, "Santé":{c:"c5", ic:"spa"}
+};
+const look = g => { const c = CATS[g.cat] || CATS.Perso; return {c:c.c, ic:g.icon||c.ic}; };
+
+/* ---------- état ---------- */
+const LS="cap-objectifs-v1", LS_SET="cap-objectifs-settings";
+let goals = {};
+let settings = {pinned:null, big:false, calm:false, theme:"", badge:false, lastExport:null, snoozeUntil:0, progOpen:false, sherpa:true, sherpaSeen:false};
+const stepsOpen = new Set();
+let editing = null;
+try{ goals=JSON.parse(localStorage.getItem(LS)||"{}")||{}; }catch{ goals={}; }
+try{ Object.assign(settings, JSON.parse(localStorage.getItem(LS_SET)||"{}")||{}); }catch{}
+const flush=()=>{ try{ localStorage.setItem(LS, JSON.stringify(goals)); }catch{ snack("Impossible d'enregistrer : le stockage du navigateur est bloqué ou plein."); } };
+const saveSettings=()=>{ try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch{} };
+if (navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
+
+/* ---------- calculs (logique métier inchangée) ---------- */
+function progress(g){
+  if (g.kind === "steps") { const n=(g.steps||[]).length; if (!n) return 0; return g.steps.filter(s=>s.done).length / n; }
+  const span = (g.target ?? 0) - (g.start ?? 0);
+  if (!span) return 0;
+  return Math.max(0, Math.min(1, ((g.current ?? g.start ?? 0) - (g.start ?? 0)) / span));
+}
+function expected(g){
+  if (!g.due) return null;
+  const now = g.paused ? g.pausedAt : Date.now();
+  const s = new Date(g.createdAt).getTime() + (g.pausedMs||0), e = new Date(g.due + "T23:59:59").getTime();
+  if (e <= s) return 1;
+  return Math.max(0, Math.min(1, (now - s) / (e - s)));
+}
+const daysLeft = g => g.due ? Math.ceil((new Date(g.due + "T23:59:59") - Date.now())/DAY) : null;
+const isDone = g => progress(g) >= 1;
+function pace(g){
+  if (isDone(g)) return {cls:"done", txt:"Atteint"};
+  if (g.paused) return {cls:"pause", txt:"En pause"};
+  const ex = expected(g);
+  if (ex === null) return {cls:"none", txt:"Sans échéance"};
+  if (daysLeft(g) < 0) return {cls:"warn", txt:"Date dépassée", adjust:true};
+  const d = progress(g) - ex;
+  if (d >= 0.08) return {cls:"ok", txt:"En avance"};
+  if (d >= -0.05) return {cls:"ok", txt:"Dans le rythme"};
+  if (d >= -0.2) return {cls:"warn", txt:"Rythme à ajuster"};
+  return {cls:"warn", txt:"À relancer", adjust:true};
+}
+function timeLeft(g){
+  const n = daysLeft(g);
+  if (n === null) return "Sans échéance";
+  if (n < 0) return "Date dépassée";
+  if (n === 0) return "C'est aujourd'hui";
+  if (n < 14) { let we=0; for(let i=1;i<=n;i++){ if(new Date(Date.now()+i*DAY).getDay()===6) we++; }
+    return `Il reste ${plural(n,"jour")}` + (we ? ` (${plural(we,"week-end")})` : ""); }
+  if (n < 63) return `Il reste ${Math.round(n/7)} semaines`;
+  return `Il reste ${Math.round(n/30.4)} mois`;
+}
+const lastStep = g => { const l=g.log||[]; return l.length ? l[l.length-1] : null; };
+function sinceText(g){
+  const l = lastStep(g);
+  if (!l) return "Aucune avancée pour l'instant";
+  const n = Math.round((new Date(todayISO()+"T12:00:00") - new Date(l.d+"T12:00:00"))/DAY);
+  return "Dernière avancée : " + (n<=0 ? "aujourd'hui" : n===1 ? "hier" : `il y a ${n} jours`);
+}
+const weekSteps = g => { const lim=isoOf(new Date(Date.now()-6*DAY)); return (g.log||[]).filter(e=>e.d>=lim).length; };
+const stepToday = g => (g.log||[]).some(e=>e.d===todayISO());
+const firstOpenStep = g => (g.steps||[]).findIndex(s=>!s.done);
+const lastValue = g => { const l=[...(g.log||[])].reverse().find(e=>e.v); return l ? l.v : null; };
+function suggestion(){
+  const act = Object.values(goals).filter(g=>!isDone(g) && !g.paused);
+  if (!act.length) return null;
+  const score = g => { const ex=expected(g); const gap = ex===null?0:(ex-progress(g)); const l=lastStep(g); const idle = (Date.now()-new Date(l ? l.d : g.createdAt).getTime())/DAY; return gap*100 + Math.min(idle,30); };
+  return act.sort((a,b)=>score(b)-score(a))[0];
+}
+function nowGoal(){
+  const p = settings.pinned && goals[settings.pinned];
+  if (p && !isDone(p) && !p.paused) return {g:p, pinned:true};
+  const s = suggestion(); return s ? {g:s, pinned:false} : null;
+}
+
+/* ---------- navigation (une adresse par vue) ---------- */
+function route(){
+  const h = location.hash.slice(1);
+  if (h==="victoires") return {v:"wins"};
+  if (h==="sherpa") return {v:"sherpa"};
+  if (h.startsWith("objectif-") && goals[h.slice(9)]) return {v:"page", id:h.slice(9)};
+  return {v:"home"};
+}
+const go = h => { if (location.hash === "#"+h || (!h && !location.hash)) render(); else location.hash = h; };
+window.addEventListener("hashchange", () => { render(); scrollTo(0,0); });
+
+/* ---------- rendu ---------- */
+function applySettings(){
+  const r=document.documentElement;
+  r.classList.toggle("big", !!settings.big); r.classList.toggle("calm", !!settings.calm);
+  if (settings.theme) r.setAttribute("data-theme", settings.theme); else r.removeAttribute("data-theme");
+}
+let lastView = null;
+function render(){
+  const r = route();
+  if (r.v !== "sherpa" && lastView === "sherpa") runId++;           // quitter le Sherpa l'arrête
+  if (r.v === "sherpa") { if (lastView !== "sherpa") startSherpa(); lastView = "sherpa"; updateBadge(); return; }
+  lastView = r.v;
+  const wins = Object.values(goals).filter(isDone).length;
+  root.innerHTML = `<div class="shell" id="main">${r.v==="wins" ? viewWins() : r.v==="page" ? viewPage(goals[r.id]) : viewHome()}</div>
+    <button class="btn fab" type="button" data-act="new">${icon("add")}<span class="lbl">Nouvel objectif</span></button>
+    <nav class="navbar" aria-label="Navigation">
+      <button class="navi" type="button" data-nav="" ${r.v!=="wins"?'aria-current="page"':""}><span class="pill">${icon("home")}</span>Objectifs</button>
+      <button class="navi" type="button" data-nav="victoires" ${r.v==="wins"?'aria-current="page"':""}><span class="pill">${icon("emoji_events")}</span>Victoires${wins?`<span class="badge" aria-label="${wins} victoires">${wins}</span>`:""}</button>
+      <button class="navi" type="button" data-act="settings"><span class="pill">${icon("settings")}</span>Réglages</button>
+    </nav>`;
+  const pr = $("#prog"); if (pr) pr.addEventListener("toggle", ()=>{ settings.progOpen=pr.open; saveSettings(); });
+  updateBadge();
+}
+
+function bar(g, legend){
+  const p=progress(g), ex=expected(g), showEx = ex!==null && !isDone(g);
+  return `<div><div class="prog" role="progressbar" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100">${p>0?`<i style="width:calc(${p*100}% - ${p<1?4:0}px)"></i>`:""}${p<1?"<s></s>":""}${showEx?`<u style="left:calc(${ex*100}% - 2px)" title="Repère du jour"></u>`:""}</div>`
+    + (legend ? `<div class="legend"><span>Tu es à ${Math.round(p*100)} %</span>${showEx?`<span><span class="sw"></span>Repère du jour : ${Math.round(ex*100)} %</span>`:""}</div>` : "") + `</div>`;
+}
+const chipStat = g => { const pc=pace(g); return `<span class="chipstat ${pc.cls}">${esc(pc.txt)}</span>`; };
+
+function banner(){
+  const all = Object.values(goals).filter(g=>!g.demo);
+  if (!all.length || Date.now() < (settings.snoozeUntil||0)) return "";
+  const ref = settings.lastExport ? new Date(settings.lastExport).getTime() : Math.min(...all.map(g=>new Date(g.createdAt).getTime()));
+  const days = Math.floor((Date.now()-ref)/DAY);
+  if (days < 14) return "";
+  return `<div class="banner" role="status"><span>${settings.lastExport?`Dernière sauvegarde il y a ${days} jours.`:"Tes objectifs ne sont pas encore sauvegardés."} Un export prend 2 secondes.</span>
+    <span class="row-actions"><button class="btn filled" type="button" data-act="export">Exporter</button><button class="btn text" type="button" data-act="snooze">Plus tard</button></span></div>`;
+}
+
+function quickAdd(g){
+  const lv = lastValue(g), u=esc(g.unit||"");
+  return `<div class="row-actions">
+    <button class="btn tonal" type="button" data-act="add" data-id="${esc(g.id)}" data-v="1">${icon("add")}1 ${u}</button>
+    ${lv && lv!==1 ? `<button class="btn tonal" type="button" data-act="add" data-id="${esc(g.id)}" data-v="${lv}">${icon("add")}${fmtNum(lv)} ${u}</button>`:""}
+    <form data-act="log" data-id="${esc(g.id)}"><input type="number" step="any" name="v" id="log-${esc(g.id)}" placeholder="Autre" aria-label="Autre quantité" inputmode="decimal"><button class="btn outlined" type="submit">Ajouter</button></form></div>`;
+}
+
+/* bloc « prochaine action » : où = now | page */
+function nextBox(g, where){
+  const id=esc(g.id);
+  if (g.kind === "steps" && !g.next) {
+    const i = firstOpenStep(g);
+    if (i<0) return `<div class="nextbox">${icon("star",1)}<div><small>Prochaine étape</small><form class="row-actions" data-act="addstep" data-id="${id}" style="flex-wrap:nowrap"><input name="t" id="st-${where}-${id}" placeholder="Ajoute une première étape" maxlength="120"><button class="btn gfilled" type="submit">OK</button></form></div></div>`;
+    return `<div class="nextbox">${icon("star",1)}<div><small>Prochaine étape</small><span class="txt">${esc(g.steps[i].t)}</span>
+      <div class="row-actions"><button class="btn gfilled" type="button" data-act="stepdone" data-id="${id}" data-i="${i}">${icon("check")}C'est fait</button></div></div></div>`;
+  }
+  if (g.next) return `<div class="nextbox">${icon("star",1)}<div><small>Prochaine petite action</small><span class="txt">${esc(g.next)}</span>
+      <div class="row-actions"><button class="btn gfilled" type="button" data-act="nextdone" data-id="${id}">${icon("check")}C'est fait</button><button class="btn text" type="button" data-act="nextclear" data-id="${id}" style="color:var(--g)">Changer</button></div></div></div>`;
+  if (g.kind === "steps") return "";
+  return `<div class="nextbox">${icon("star",1)}<div><small>Prochaine petite action</small>
+    <form class="row-actions" data-act="setnext" data-id="${id}" style="flex-wrap:nowrap"><input name="t" id="nx-${where}-${id}" placeholder="Un truc faisable en 15 min" maxlength="120"><button class="btn gfilled" type="submit">OK</button></form></div></div>`;
+}
+
+function viewHome(){
+  const all = Object.values(goals);
+  const active = all.filter(g=>!isDone(g) && !g.paused).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
+  const paused = all.filter(g=>!isDone(g) && g.paused);
+  const wins = all.filter(isDone);
+  const avg = active.length ? Math.round(active.reduce((t,g)=>t+progress(g),0)/active.length*100) : 0;
+  const week = all.reduce((t,g)=>t+weekSteps(g),0);
+  const n = nowGoal();
+  const others = active.filter(g=>!n || g.id!==n.g.id);
+  let html = `<div class="topbar"><div><h1>Cap Objectifs</h1><p>${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p></div></div><div class="stack">`;
+  html += banner();
+  if (!all.length) {
+    return html + `<div class="empty"><span class="avatar">${icon("landscape",1)}</span><h2>Aucun objectif pour l'instant</h2>
+      <p>${settings.sherpa?"Le Sherpa peut t'aider à construire ton premier objectif, une question à la fois.":"Un titre suffit pour commencer. Tu pourras ajouter le reste plus tard."}</p>
+      <div class="row-actions" style="justify-content:center">
+        ${settings.sherpa?`<button class="btn filled" type="button" data-act="sherpa">${icon("landscape",1)}Commencer avec le Sherpa</button>`:""}
+        <button class="btn ${settings.sherpa?"outlined":"filled"}" type="button" data-act="quick">${icon("edit")}Formulaire rapide</button>
+        <button class="btn text" type="button" data-act="demo">Voir avec des exemples</button></div></div></div>`;
+  }
+  html += `<details class="stats" id="prog" ${settings.progOpen?"open":""}><summary>Progression <span class="meta">${active.length} en cours · ${plural(week,"avancée")} cette semaine ${icon("expand_more")}</span></summary>
+    <div class="tiles4"><div><b>${active.length}</b><span>En cours</span></div><div><b>${wins.length}</b><span>Victoires</span></div><div><b>${avg} %</b><span>Progression moy.</span></div><div><b>${week}</b><span>Avancées cette semaine</span></div></div></details>`;
+  if (n) {
+    const g=n.g, L=look(g);
+    html += `<section class="gcard ${L.c}">
+      <div class="row-actions" style="justify-content:space-between"><span class="eyebrow">${icon("star",1)}Maintenant</span><button class="btn text small" type="button" data-act="choose" style="color:var(--go)">Changer</button></div>
+      <div class="head"><span class="gicon">${icon(L.ic,1)}</span><div><h2 style="font-size:1.5rem;overflow-wrap:anywhere">${esc(g.title)}</h2></div></div>
+      ${g.why?`<p class="why">${esc(g.why)}</p>`:""}
+      ${bar(g,false)}
+      ${nextBox(g,"now")}
+      ${g.kind!=="steps" && g.target ? quickAdd(g) : ""}
+      <div class="row-actions" style="justify-content:space-between"><span class="note">${n.pinned?"Choisi par toi":"Proposé par l'appli, celui qui a le plus besoin d'attention"}</span>
+        <button class="btn gtonal" type="button" data-nav="objectif-${esc(g.id)}">Ouvrir la page</button></div>
+    </section>`;
+  }
+  if (others.length) html += `<h3 class="section-title">Mes autres objectifs</h3><div class="tiles">${others.map(tile).join("")}</div>`;
+  else if (!n) html += `<div class="empty"><p>Rien en cours.${wins.length?" Tes réussites t'attendent dans Victoires.":""}</p><button class="btn filled" type="button" data-act="new">${icon("add")}Nouvel objectif</button></div>`;
+  if (paused.length) html += `<h3 class="section-title">En pause</h3><div class="tiles">${paused.map(tile).join("")}</div>`;
+  const le = settings.lastExport;
+  html += `<p class="note" style="text-align:center">Dernière sauvegarde : ${le ? fmtDate(le.slice(0,10)) : "jamais"}</p>`;
+  return html + `</div>`;
+}
+function tile(g){
+  const L=look(g); let nx="";
+  if (g.next) nx=g.next; else if (g.kind==="steps") { const i=firstOpenStep(g); if(i>=0) nx=g.steps[i].t; }
+  return `<button class="tile ${L.c} ${g.paused?"paused":""}" type="button" data-nav="objectif-${esc(g.id)}">
+    <div class="head"><span class="gicon sm">${icon(L.ic,1)}</span><span class="t">${esc(g.title)}</span></div>
+    ${bar(g,false)}
+    <span class="m">${chipStat(g)}<span>${esc(timeLeft(g))}</span><span>${esc(sinceText(g))}</span></span>
+    ${nx?`<span class="nx">${icon("star",1)}${esc(nx)}</span>`:""}</button>`;
+}
+
+function viewPage(g){
+  const L=look(g), id=esc(g.id), pc=pace(g), u=esc(g.unit||"");
+  let h = `<article class="page ${L.c}"><div class="topbar">
+      <button class="btn icon-btn" type="button" data-nav="" aria-label="Retour à mes objectifs">${icon("arrow_back")}</button><span style="flex:1"></span>
+      ${!isDone(g)&&!g.paused?`<button class="btn icon-btn" type="button" data-act="pin" data-id="${id}" aria-label="Mettre en « Maintenant »" title="Mettre en « Maintenant »">${icon("push_pin", settings.pinned===g.id)}</button>`:""}
+      ${!isDone(g)?`<button class="btn icon-btn" type="button" data-act="pause" data-id="${id}" aria-label="${g.paused?"Reprendre":"Mettre en pause"}" title="${g.paused?"Reprendre":"Mettre en pause"}">${icon(g.paused?"play_arrow":"pause")}</button>`:""}
+      <button class="btn icon-btn" type="button" data-act="edit" data-id="${id}" aria-label="Modifier" title="Modifier">${icon("edit")}</button></div>
+    <div class="stack">
+    <section class="gcard hero">
+      <div class="head"><span class="gicon">${icon(L.ic,1)}</span><div><h1>${esc(g.title)}</h1></div></div>
+      <div class="row-actions">${chipStat(g)}<span class="note">${g.due?esc(timeLeft(g))+" · ":""}${esc(sinceText(g))}</span></div>
+      ${g.why?`<p class="why">${esc(g.why)}</p>`:""}
+      ${bar(g,true)}
+      ${!isDone(g) && !g.paused ? nextBox(g,"page") : ""}
+    </section>`;
+  if (pc.adjust && !g.paused) h += `<div class="adjust"><span>${pc.txt==="Date dépassée"?"L'échéance est passée. On l'ajuste ?":"Le rythme prévu ne colle plus ? Ajuste sans te prendre la tête."}</span>
+     <div class="row-actions"><button class="btn small" type="button" data-act="push" data-id="${id}" data-m="1">Repousser d'1 mois</button><button class="btn small" type="button" data-act="push" data-id="${id}" data-m="3">+3 mois</button><button class="btn small" type="button" data-act="edit" data-id="${id}">Ajuster la cible</button></div></div>`;
+  if (g.kind==="steps") {
+    const n=(g.steps||[]).length, k=(g.steps||[]).filter(s=>s.done).length, f=firstOpenStep(g), all=stepsOpen.has(g.id) || isDone(g);
+    const items=(g.steps||[]).map((s,i)=>({s,i})).filter(({i})=> all || i===f);
+    h += `<section class="card"><div class="row-actions" style="justify-content:space-between"><h3>Étapes</h3><span class="note">${k} / ${plural(n,"étape")}</span></div>
+      ${items.map(({s,i})=>`<label class="check ${i===f?"first":""}"><input type="checkbox" data-act="step" data-id="${id}" data-i="${i}" ${s.done?"checked":""}><span class="${s.done?"ck":""}">${esc(s.t)}</span>${i===f?`<span class="tag">Prochaine</span>`:""}</label>`).join("")}
+      ${n>1 && !isDone(g)?`<button class="btn text small" type="button" data-act="allsteps" data-id="${id}" style="align-self:flex-start">${all?"Replier":`Voir toutes les étapes (${n})`}</button>`:""}
+      ${(all||f<0) && !isDone(g)?`<form class="row-actions" data-act="addstep" data-id="${id}"><input name="t" id="st2-${id}" placeholder="Ajouter une étape" maxlength="120"><button class="btn outlined" type="submit">Ajouter</button></form>`:""}</section>`;
+  } else {
+    const remain=Math.max(0,(g.target??0)-(g.current??0)), dl=daysLeft(g);
+    h += `<section class="card"><h3>Noter une avancée</h3>
+      <div class="big-num">${fmtNum(g.current??g.start??0)} <small>${g.target?`/ ${fmtNum(g.target)} `:""}${u}</small></div>
+      ${(dl>0 && g.target && !isDone(g)) ? `<p class="note">≈ ${fmtNum(remain/Math.max(1,dl/7))} ${u}/sem. pour finir à temps</p>` : ""}
+      ${isDone(g) ? "" : g.paused ? `<p class="note">En pause. Reprends quand tu veux avec ${icon("play_arrow")} en haut.</p>` : g.target ? quickAdd(g) : `<button class="btn tonal" type="button" data-act="edit" data-id="${id}" style="align-self:flex-start">Fixer une cible chiffrée</button>`}</section>`;
+  }
+  if (g.spec || g.rate || g.due || g.why) {
+    const M = g.kind==="steps" ? plural((g.steps||[]).length,"étape") : (g.target?`${fmtNum(g.target)} ${u}`:"");
+    const row=(k,name,val)=>`<li class="${val?"on":""}"><b>${k}</b><span><small>${name}</small>${val?esc(val):`<span class="ghosttxt">À compléter</span>`}</span></li>`;
+    h += `<section class="card"><h3>Mon plan SMART</h3><ul class="smart-list">
+      ${row("S","Spécifique",g.spec)}${row("M","Mesurable",M)}${row("A","Atteignable",g.rate)}${row("R","Pertinent",g.why)}${row("T","Temporel",g.due?fmtLong(g.due):"")}</ul></section>`;
+  }
+  const w=weekSteps(g), hist=(g.log||[]).map((e,i)=>({e,i})).slice(-8).reverse();
+  h += `<section class="card"><div class="row-actions" style="justify-content:space-between"><h3>Historique</h3>${w?`<span class="note">Cette semaine : ${plural(w,"avancée")}</span>`:""}</div>
+    <div class="hist">${hist.length ? hist.map(({e,i})=>`<div>${icon("check")}<span class="d">${fmtDate(e.d)}</span><span class="w">${e.v?`${e.v>0?"+":""}${fmtNum(e.v)} ${u}`:esc(e.note||e.step||"Petite avancée")}</span><button class="btn icon-btn" type="button" data-act="dellog" data-id="${id}" data-i="${i}" aria-label="Supprimer cette entrée">${icon("close")}</button></div>`).join("") : `<p class="note">Aucune avancée pour l'instant. La première petite action suffit.</p>`}</div></section>`;
+  return h + `</div></article>`;
+}
+
+function viewWins(){
+  const wins = Object.values(goals).filter(isDone).sort((a,b)=>(b.doneAt||"").localeCompare(a.doneAt||""));
+  let h = `<div class="topbar"><div><h1>Victoires</h1><p>${wins.length ? (wins.length>1?`${wins.length} objectifs atteints`:"1 objectif atteint") : "Tes réussites viendront se ranger ici"}</p></div></div>`;
+  if (!wins.length) return h + `<div class="empty"><span class="avatar">${icon("emoji_events",1)}</span><p>Chaque objectif atteint arrive ici, avec la date et le temps qu'il t'a fallu.</p></div>`;
+  return h + `<div class="tiles">${wins.map(g=>{
+    const L=look(g), done=g.doneAt?new Date(g.doneAt):null;
+    const months = done ? Math.max(0,Math.round((done-new Date(g.createdAt))/(30.4*DAY))) : null;
+    const dur = months===null ? "" : months<1 ? "en moins d'un mois" : `en ${months} mois`;
+    const res = g.kind==="steps" ? plural((g.steps||[]).length,"étape") : `${fmtNum(g.current??0)} ${g.unit||""}`;
+    return `<button class="tile win ${L.c}" type="button" data-nav="objectif-${esc(g.id)}"><div class="head"><span class="gicon sm">${icon("emoji_events",1)}</span><span class="t">${esc(g.title)}</span></div>
+      <span class="m"><span>${done?`Atteint le ${fmtDate(isoOf(done))}`:"Atteint"}${dur?` · ${dur}`:""}</span><span>${esc(res)}</span></span>${g.why?`<p class="why">${esc(g.why)}</p>`:""}</button>`;
+  }).join("")}</div>`;
+}
+
+/* ---------- mises à jour, annulation, célébration ---------- */
+let snackTimer=null;
+function snack(msg, actions=[]){
+  document.querySelector(".snackbar")?.remove(); clearTimeout(snackTimer);
+  const t=document.createElement("div"); t.className="snackbar"; t.setAttribute("role","status");
+  const s=document.createElement("span"); s.textContent=msg; t.appendChild(s);
+  actions.forEach(a=>{ const b=document.createElement("button"); b.type="button"; b.textContent=a.label; b.onclick=()=>{ t.remove(); a.fn(); }; t.appendChild(b); });
+  document.body.appendChild(t); snackTimer=setTimeout(()=>t.remove(), actions.length?6000:3200);
+}
+const clone = o => o ? JSON.parse(JSON.stringify(o)) : null;
+function put(g, msg){
+  const before = clone(goals[g.id]);
+  const wasDone = before ? isDone(before) : false;
+  if (!wasDone && isDone(g)) g.doneAt = new Date().toISOString();
+  if (wasDone && !isDone(g)) delete g.doneAt;
+  goals[g.id]=g; flush(); render();
+  const undo = {label:"Annuler", fn:()=>{ if(before) goals[g.id]=before; else delete goals[g.id]; flush(); render(); snack("Annulé."); }};
+  if (!wasDone && isDone(g) && !g.demo) {
+    confetti();
+    snack("Objectif atteint ! Il est rangé dans tes Victoires.", [{label:"Voir", fn:()=>go("victoires")}, undo]);
+  } else if (msg) snack(msg, [undo]);
+}
+const addLog = (g, entry) => [...(g.log||[]), {d:todayISO(), ...entry}].slice(-200);
+
+function confetti(){
+  if (calm()) return;
+  const c=$("#confetti"), ctx=c.getContext("2d"); c.hidden=false;
+  const W=c.width=innerWidth*devicePixelRatio, H=c.height=innerHeight*devicePixelRatio;
+  const cs=getComputedStyle(document.documentElement);
+  const cols=["--g0","--g1","--g2","--g3","--g4","--g5","--mark"].map(v=>cs.getPropertyValue(v).trim());
+  const P=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*W*.018,vy:-Math.random()*H*.022-H*.006,r:(4+Math.random()*6)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function frame(t){
+    const k=(t-t0)/2400; ctx.clearRect(0,0,W,H);
+    P.forEach(p=>{ p.vy+=H*.0006; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+      ctx.save(); ctx.globalAlpha=Math.max(0,1-k*k); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore(); });
+    if (k<1) requestAnimationFrame(frame); else { ctx.clearRect(0,0,W,H); c.hidden=true; }
+  })(t0);
+}
+function updateBadge(){
+  if (!("setAppBadge" in navigator)) return;
+  const n=nowGoal();
+  if (settings.badge && n && !stepToday(n.g)) navigator.setAppBadge(1).catch(()=>{});
+  else navigator.clearAppBadge?.().catch(()=>{});
+}
+const focusLater = id => setTimeout(()=>document.getElementById(id)?.focus(), 60);
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", e => {
+  const t=e.target.closest("[data-act],[data-nav],[data-close]"); if(!t) return;
+  if (t.dataset.close!==undefined){ t.closest("dialog").close(); return; }
+  if (t.dataset.nav!==undefined){ go(t.dataset.nav); return; }
+  const a=t.dataset.act, g=goals[t.dataset.id];
+  switch(a){
+    case "new": if (settings.sherpa) $("#newDlg").showModal(); else openDlg(null); break;
+    case "sherpa": go("sherpa"); break;
+    case "quick": openDlg(null); break;
+    case "settings": openSettings(); break;
+    case "demo": loadDemo(); break;
+    case "export": doExport(); break;
+    case "snooze": settings.snoozeUntil=Date.now()+7*DAY; saveSettings(); render(); break;
+    case "allsteps": stepsOpen.has(g.id)?stepsOpen.delete(g.id):stepsOpen.add(g.id); render(); break;
+    case "edit": if(g) openDlg(g); break;
+    case "choose": openChoose(); break;
+    case "pin": settings.pinned = settings.pinned===g.id ? null : g.id; saveSettings(); render(); snack(settings.pinned ? "C'est ton objectif du moment." : "L'appli choisit à nouveau pour toi."); break;
+    case "pick": settings.pinned=t.dataset.id||null; saveSettings(); $("#chooseDlg").close(); render(); break;
+    case "add": { const v=parseFloat(t.dataset.v), ng={...g,current:(g.current??g.start??0)+v,log:addLog(g,{v})};
+      put(ng, `+${fmtNum(v)} ${g.unit||""} · tu passes à ${Math.round(progress(ng)*100)} %`); break; }
+    case "step": { const i=+t.dataset.i, st=g.steps[i], steps=g.steps.map((s,j)=> j===i ? {...s,done:t.checked}:s);
+      const log = t.checked ? addLog(g,{step:st.t}) : (()=>{ const l=[...(g.log||[])]; const j=l.map(x=>x.step).lastIndexOf(st.t); if(j>=0) l.splice(j,1); return l; })();
+      put({...g,steps,log}, t.checked?`Étape cochée · ${Math.round(progress({...g,steps})*100)} %`:null); break; }
+    case "stepdone": { const i=+t.dataset.i, steps=g.steps.map((s,j)=> j===i?{...s,done:true}:s);
+      put({...g,steps,log:addLog(g,{step:g.steps[i].t})}, `Étape faite · ${Math.round(progress({...g,steps})*100)} %`); break; }
+    case "nextdone": { const where=t.closest(".hero")?"page":"now"; put({...g,next:"",log:addLog(g,{note:g.next})}, "Bien joué. Une prochaine petite action ?"); focusLater(`nx-${where}-${g.id}`); break; }
+    case "nextclear": { const where=t.closest(".hero")?"page":"now"; put({...g,next:""}); focusLater(`nx-${where}-${g.id}`); break; }
+    case "dellog": { const i=+t.dataset.i, en=g.log[i], ng={...g,log:g.log.filter((_,j)=>j!==i)};
+      if (en.v) ng.current=(g.current??0)-en.v;
+      if (en.step) ng.steps=g.steps.map(s=>s.t===en.step?{...s,done:false}:s);
+      put(ng,"Entrée supprimée."); break; }
+    case "push": { const d=new Date((g.due&&daysLeft(g)>=0?g.due:todayISO())+"T12:00:00"); d.setMonth(d.getMonth()+(+t.dataset.m));
+      put({...g,due:isoOf(d)}, `Nouvelle échéance : ${fmtDate(isoOf(d))}`); break; }
+    case "pause": if(g.paused) put({...g,paused:false,pausedMs:(g.pausedMs||0)+(Date.now()-g.pausedAt),pausedAt:null},"C'est reparti.");
+      else { if(settings.pinned===g.id){ settings.pinned=null; saveSettings(); } put({...g,paused:true,pausedAt:Date.now()},"En pause. Le rythme est gelé, rien ne presse."); } break;
+  }
+});
+document.addEventListener("submit", e => {
+  const f=e.target, a=f.dataset.act; if(!a) return;
+  e.preventDefault();
+  const g=goals[f.dataset.id]; if(!g) return;
+  if (a==="log"){ const v=parseFloat(f.v.value); if(!isFinite(v)||v===0) return; const ng={...g,current:(g.current??g.start??0)+v,log:addLog(g,{v})};
+    put(ng, `${v>0?"+":""}${fmtNum(v)} ${g.unit||""} · tu passes à ${Math.round(progress(ng)*100)} %`); }
+  if (a==="setnext"){ const v=f.t.value.trim(); if(v) put({...g,next:v}); }
+  if (a==="addstep"){ const v=f.t.value.trim(); if(!v) return; const fid=f.querySelector("input").id; put({...g,kind:"steps",steps:[...(g.steps||[]),{t:v,done:false}]}); focusLater(fid); }
+});
+$("#newSherpa").onclick=()=>{ $("#newDlg").close(); go("sherpa"); };
+$("#newQuick").onclick=()=>{ $("#newDlg").close(); openDlg(null); };
+
+function openChoose(){
+  const act=Object.values(goals).filter(g=>!isDone(g)&&!g.paused), sug=suggestion();
+  $("#chooseList").innerHTML = `<button class="btn" type="button" data-act="pick" data-id="" aria-current="${!settings.pinned}">${icon("star",1)}Laisser l'appli proposer${sug?` (${esc(sug.title)})`:""}</button>`
+    + act.map(g=>{ const L=look(g); return `<button class="btn ${L.c}" type="button" data-act="pick" data-id="${esc(g.id)}" aria-current="${settings.pinned===g.id}"><span class="gicon">${icon(L.ic,1)}</span>${esc(g.title)}</button>`; }).join("");
+  $("#chooseDlg").showModal();
+}
+
+/* ---------- formulaire ---------- */
+const dlg=$("#dlg");
+function openDlg(g){
+  editing=g;
+  $("#dlgTitle").textContent = g ? "Modifier l'objectif" : "Nouvel objectif";
+  $("#saveBtn").textContent = g ? "Enregistrer" : "Créer";
+  $("#fTitle").value=g?.title||""; $("#fCat").value=CATS[g?.cat]?g.cat:"Perso"; $("#fDue").value=g?.due||"";
+  $("#fTarget").value=g?.target||""; $("#fUnit").value=g?.unit||""; $("#fStart").value=g?.start??0;
+  $("#fWhy").value=g?.why||""; $("#fNext").value=g?.next||""; $("#fSpec").value=g?.spec||"";
+  $("#fSteps").value=(g?.steps||[]).map(s=>s.t).join("\n");
+  const isSteps = g?.kind==="steps";
+  $("#numFields").hidden = isSteps; $("#startField").hidden = isSteps;
+  $("#more").open = !!(g && (g.why||g.due||g.next||isSteps||g.start||g.spec));
+  $("#delZone").innerHTML = g ? `<button class="btn danger" type="button" id="delBtn">${icon("delete")}Supprimer</button>` : "";
+  dlg.showModal(); if(!g) $("#fTitle").focus();
+}
+$("#delZone").addEventListener("click", e=>{
+  const id=e.target.closest("button")?.id;
+  if (id==="delBtn") $("#delZone").innerHTML=`<span class="confirm">Supprimer définitivement ? <button class="btn danger small" type="button" id="delYes">Oui</button><button class="btn text small" type="button" id="delNo">Non</button></span>`;
+  if (id==="delNo") $("#delZone").innerHTML=`<button class="btn danger" type="button" id="delBtn">${icon("delete")}Supprimer</button>`;
+  if (id==="delYes" && editing){ const before=clone(editing); delete goals[editing.id]; if(settings.pinned===editing.id){settings.pinned=null;saveSettings();} flush(); dlg.close();
+    if (route().v==="page") go(""); else render();
+    snack("Objectif supprimé.", [{label:"Annuler", fn:()=>{ goals[before.id]=before; flush(); render(); }}]); }
+});
+$("#form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const title=$("#fTitle").value.trim(); if(!title) return;
+  const stepsTxt=$("#fSteps").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const target=parseFloat($("#fTarget").value)||0;
+  // Étapes remplies → étapes ; cible chiffrée → chiffré ; titre seul → étapes (l'appli demande la première).
+  const kind = stepsTxt.length ? "steps" : target ? "num" : (editing ? editing.kind : "steps");
+  const base = editing || {id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), createdAt:new Date().toISOString(), log:[]};
+  const g={...base, title, cat:$("#fCat").value, due:$("#fDue").value||null, kind, why:$("#fWhy").value.trim(), next:$("#fNext").value.trim(), spec:$("#fSpec").value.trim()};
+  if (kind==="steps"){ const old=Object.fromEntries((base.steps||[]).map(s=>[s.t,s.done])); g.steps=stepsTxt.map(t=>({t,done:!!old[t]})); }
+  else { g.target=target; g.unit=$("#fUnit").value.trim(); g.start=parseFloat($("#fStart").value)||0; if (g.current==null || !editing) g.current=g.start; }
+  dlg.close();
+  put(g, editing ? "Modifications enregistrées." : null);
+  if (!editing) go("objectif-"+g.id);
+});
+
+/* ---------- réglages ---------- */
+function openSettings(){
+  $("#optSherpa").checked=!!settings.sherpa; $("#optBig").checked=!!settings.big; $("#optCalm").checked=!!settings.calm; $("#optTheme").value=settings.theme||""; $("#optBadge").checked=!!settings.badge;
+  $("#badgeRow").hidden = !("setAppBadge" in navigator);
+  $("#lastExportTxt").textContent = `Dernière sauvegarde : ${settings.lastExport?fmtDate(settings.lastExport.slice(0,10)):"jamais"}`;
+  $("#setDlg").showModal();
+}
+$("#optSherpa").onchange=e=>{ settings.sherpa=e.target.checked; saveSettings(); render(); };
+$("#optBig").onchange=e=>{ settings.big=e.target.checked; saveSettings(); applySettings(); };
+$("#optCalm").onchange=e=>{ settings.calm=e.target.checked; saveSettings(); applySettings(); };
+$("#optTheme").onchange=e=>{ settings.theme=e.target.value; saveSettings(); applySettings(); };
+$("#optBadge").onchange=e=>{ settings.badge=e.target.checked; saveSettings(); updateBadge(); };
+function doExport(){
+  const blob=new Blob([JSON.stringify({app:"cap-objectifs",version:3,exportedAt:new Date().toISOString(),goals},null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`objectifs-${todayISO()}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  settings.lastExport=new Date().toISOString(); saveSettings(); render();
+  $("#lastExportTxt").textContent = `Dernière sauvegarde : ${fmtDate(todayISO())}`;
+  snack("Sauvegarde exportée.");
+}
+$("#exportBtn").onclick=doExport;
+$("#importFile").onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  try{ const data=JSON.parse(await f.text()); const inc=data&&data.goals; if(!inc||typeof inc!=="object") throw 0;
+    let n=0; for(const [id,g] of Object.entries(inc)){ if(g&&g.title){ goals[id]={...g,id}; n++; } }
+    flush(); render(); snack(`${plural(n,"objectif")} importé${n>1?"s":""}.`);
+  }catch{ snack("Ce fichier n'est pas un export de Cap Objectifs."); }
+};
+
+/* ---------- le Sherpa (scripté, hors connexion) ---------- */
+const PROFILES = {
+  money:{cat:"Finances", spec:["Pour un voyage","Pour un coussin de sécurité","Pour un gros achat"], rateQ:"Combien tu peux mettre de côté par mois, sans te mettre la pression ?", rate:["100 €","250 €","500 €"], why:["Me sentir en sécurité","Me faire plaisir sans culpabiliser","Être fier·e de moi"], first:["Ouvrir un livret d'épargne","Programmer un virement automatique","Noter mes dépenses de la semaine"], unit:"€"},
+  run:{cat:"Sport", spec:["Pour être en forme cet été","Pour préparer une course","Pour me vider la tête"], rateQ:"Combien de kilomètres par mois, à un rythme tranquille ?", rate:["20 km","40 km","60 km"], why:["Avoir plus d'énergie","Mieux dormir","Me prouver que j'en suis capable"], first:["Préparer mes affaires ce soir","Faire 10 minutes de marche rapide","Choisir un parcours de 3 km"], unit:"km"},
+  read:{cat:"Apprentissage", spec:["Pour me cultiver","Pour moins scroller le soir","Pour un domaine précis"], rateQ:"Combien de livres par mois, sans forcer ?", rate:["1 livre","2 livres","3 livres"], why:["Apprendre des choses","Me détendre sans écran","Retrouver le plaisir de lire"], first:["Choisir le premier livre","Lire 10 pages ce soir","Poser un livre sur ma table de nuit"], unit:"livres"},
+  permis:{cat:"Perso", icon:"directions_car", spec:["Pour aller au travail","Pour être autonome","Pour partir en vacances"], why:["Être autonome","Ne plus dépendre des autres","Avoir plus de choix d'emploi"], first:["Chercher 3 auto-écoles près de chez moi","Appeler une auto-école","Réviser 10 questions de code"], steps:["S'inscrire en auto-école","Réussir le code","Faire 20 h de conduite","Passer l'examen"]},
+  health:{cat:"Santé", spec:["Pour avoir plus d'énergie","Pour mieux dormir","Pour prendre soin de moi"], rateQ:"Combien de fois par mois, de façon tenable ?", rate:["4 fois","8 fois","12 fois"], why:["Me sentir mieux dans mon corps","Être plus calme","Prendre soin de moi"], first:["Bloquer un créneau cette semaine","Préparer ce qu'il me faut","Faire 5 minutes aujourd'hui"]},
+  work:{cat:"Carrière", spec:["Pour évoluer dans mon travail","Pour changer de métier","Pour gagner en confiance"], rateQ:"Combien d'heures par mois tu peux y consacrer ?", rate:["4 heures","8 heures","15 heures"], why:["Être fier·e de mon parcours","Gagner plus","Faire un travail qui me plaît"], first:["Mettre à jour une ligne de mon CV","Chercher une formation","Écrire à une personne de mon réseau"]},
+  other:{cat:"Perso", icon:"flag", spec:["Garder comme ça"], rateQ:"Combien par mois, à un rythme tenable ?", rate:[], why:["Me sentir mieux","Être fier·e de moi","C'est important pour mes proches"], first:["Bloquer 15 minutes dans mon agenda","Écrire la toute première étape","En parler à quelqu'un"]}
+};
+function detect(t){
+  t=t.toLowerCase();
+  if (/permis/.test(t)) return "permis";
+  if (/€|euro|épargn|economi|économ|argent|dette/.test(t)) return "money";
+  if (/\bkm\b|cour[iu]r|course|run|marath|vélo|nag/.test(t)) return "run";
+  if (/livre|lire|lecture|apprendre|langue|cours/.test(t)) return "read";
+  if (/médit|sommeil|dorm|sport|santé|yoga|eau|manger|poids|kg/.test(t)) return "health";
+  if (/travail|boulot|job|cv|emploi|carri|formation|promo/.test(t)) return "work";
+  return "other";
+}
+function parseQty(t){
+  const m = t.replace(/ | /g," ").match(/(\d[\d\s]*(?:[.,]\d+)?)\s*(€|euros?|km|kilom[eè]tres?|livres?|pages?|heures?|h\b|séances?|fois|kg)?/i);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(/\s/g,"").replace(",","."));
+  let u = (m[2]||"").toLowerCase();
+  if (/^euro/.test(u)) u="€"; if (/^kilom/.test(u)) u="km"; if (u==="h") u="heures";
+  return isFinite(n) ? {n, u} : null;
+}
+let runId=0, draft=null, planOpen=false, lastTxt="", built=[];
+
+function startSherpa(){
+  built=[]; draft=null; planOpen=false; lastTxt="";
+  root.innerHTML = `<div class="sherpa-mode"><div class="shell" style="padding-bottom:48px"><div class="sherpa">
+    <div class="s-head"><div class="head who"><span class="avatar">${icon("landscape",1)}</span>
+      <div><strong>Le Sherpa</strong><small>Il t'aide à tracer ton chemin, une question à la fois</small></div></div>
+      <button class="btn text" type="button" id="skip">Passer</button></div>
+    <section class="chat" id="chat" aria-live="polite"></section>
+    <aside class="plan" id="plan" aria-label="Ton plan en construction"></aside>
+  </div></div></div>`;
+  $("#skip").onclick = () => { runId++; settings.sherpaSeen=true; saveSettings(); go(""); if(!Object.keys(goals).length) openDlg(null); };
+  renderPlan();
+  runSherpa(!settings.sherpaSeen);
+}
+function renderPlan(changed){
+  const p = $("#plan"); if (!p) return;
+  const d = draft, L = d ? look(d) : null;
+  const filled = k => d && ({S:d.spec,M:d.steps||d.target,A:d.rate,R:d.why,T:d.dueTxt})[k];
+  const tabs = built.map(g=>{ const l=look(g); return `<span class="ptab ${l.c}">${icon(l.ic,1)}${esc(g.title)}</span>`; }).join("") + (d?`<span class="ptab cur ${L.c}">${icon(L.ic,1)}${esc(d.title||"Nouvel objectif")}</span>`:"");
+  const v = (x, ph) => x ? esc(x) : `<span class="ghosttxt">${ph}</span>`;
+  const M = d && (d.steps ? `${d.steps.length} étapes<ol class="steps-mini">${d.steps.map(s=>`<li>${esc(s.t)}</li>`).join("")}</ol>` : d.target ? `${fmtNum(d.target)} ${esc(d.unit||"")}` : "");
+  const row = (k, name, val) => `<li data-k="${k}" class="${filled(k)?"on":""}"><b>${k}</b><span><small>${name}</small>${val}</span></li>`;
+  p.innerHTML = `${tabs?`<div class="plan-tabs">${tabs}</div>`:""}
+    <div class="pcard ${L?L.c:""}">
+      <div class="head"><span class="gicon">${icon(L?L.ic:"flag",1)}</span><div><span class="label">Ton plan s'écrit ici</span>
+      <h2>${d&&d.title?esc(d.title):`<span class="ghosttxt">Ton objectif</span>`}</h2></div></div>
+      <div class="mini" aria-hidden="true">${["S","M","A","R","T"].map(k=>`<span data-m="${k}" class="${filled(k)?"on":""}">${k}</span>`).join("")}<span class="last">${esc(lastTxt)}</span></div>
+      <ul class="smart-list">
+        ${row("S","Spécifique",v(d&&d.spec,"Concrètement…"))}
+        ${row("M","Mesurable",M||`<span class="ghosttxt">Comment savoir que c'est atteint</span>`)}
+        ${row("A","Atteignable",v(d&&d.rate,"Ton rythme"))}
+        ${row("R","Pertinent",v(d&&d.why,"Pourquoi c'est important"))}
+        ${row("T","Temporel",v(d&&d.dueTxt,"Pour quand"))}
+      </ul>
+      <div class="nextbox" data-k="next">${icon("star",1)}<div><small>Première petite action</small>${v(d&&d.next,"Faisable en 15 minutes")}</div></div>
+      <button class="btn expand" type="button" id="expand" aria-expanded="${planOpen}">${icon("expand_more")}${planOpen?"Replier le plan":"Voir tout le plan"}</button>
+    </div>`;
+  p.classList.toggle("open", planOpen);
+  $("#expand").onclick=()=>{ planOpen=!planOpen; renderPlan(); };
+  if (changed && !calm()) [p.querySelector(`[data-k="${changed}"]`), p.querySelector(`[data-m="${changed}"]`)].forEach(el=>{ if(el){ el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),900); } });
+}
+function setD(k, val, mark, txt){ draft[k]=val; lastTxt = `${mark==="next"?"Action":mark} · ${txt||val}`; renderPlan(mark); }
+async function say(text, smart){
+  const id=runId, c=$("#chat"); if(!c) return;
+  const t=document.createElement("div"); t.className="msg bot typing"; t.innerHTML="<i></i><i></i><i></i>"; c.appendChild(t); t.scrollIntoView({block:"nearest"});
+  await wait(Math.min(900, 300 + text.length*8));
+  if (id!==runId) return;
+  t.className="msg bot"; t.innerHTML = (smart?`<span class="smart"><b>${smart[0]}</b>${smart[1]}</span><br>`:"") + esc(text);
+}
+function me(text){ const c=$("#chat"); if(!c) return; const m=document.createElement("div"); m.className="msg me"; m.textContent=text; c.appendChild(m); }
+function ask(chips=[], placeholder="Écris ta réponse…"){
+  return new Promise(res=>{
+    const c=$("#chat"); if(!c) return;
+    const box=document.createElement("div"); box.className="answer";
+    box.innerHTML = `${chips.length?`<div class="chips">${chips.map(x=>`<button class="chip" type="button">${esc(x)}</button>`).join("")}</div>`:""}
+      ${placeholder?`<form><input id="ans-${runId}-${c.children.length}" type="text" placeholder="${esc(placeholder)}" maxlength="120" aria-label="Ta réponse"><button class="btn filled" type="submit">Envoyer</button></form>`:""}`;
+    c.appendChild(box); box.scrollIntoView({block:"nearest"});
+    const done = v => { if(!v) return; box.remove(); me(v); res(v); };
+    box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>done(b.textContent));
+    const f=box.querySelector("form"); if(f) f.onsubmit=e=>{ e.preventDefault(); e.stopPropagation(); done(f.querySelector("input").value.trim()); };
+  });
+}
+async function runSherpa(first){
+  const id=++runId, alive = () => id===runId && route().v==="sherpa";
+  lastTxt=""; planOpen=false;
+  const total = () => Object.values(goals).filter(g=>!isDone(g)).length;
+  if (first) { await say("Bonjour, bienvenue ! Je suis ton Sherpa. Je t'aide à transformer une envie en plan clair, une question à la fois."); if(!alive())return; }
+  await say(built.length || total() ? "Quel objectif veux-tu ajouter ?" : "Quels sont tes objectifs en ce moment ? Commence par celui qui compte le plus pour toi."); if(!alive())return;
+  const a = await ask(["Épargner 3 000 €","Courir 300 km","Lire 12 livres","Obtenir mon permis"], "Ex. épargner 3000 €"); if(!alive())return;
+  const kind = detect(a), P = PROFILES[kind], q = parseQty(a);
+  draft = {title:cap(a.trim()), cat:P.cat, icon:P.icon, kind:"num"};
+  if (q && kind!=="permis") { draft.target=q.n; draft.unit=q.u||P.unit||""; }
+  renderPlan();
+  await say("C'est un très bel objectif ! On construit ton plan ensemble avec la méthode SMART : 5 petites questions. Tu peux passer à tout moment."); if(!alive())return;
+
+  await say("C'est pour quoi, concrètement ? Plus c'est précis, plus c'est facile de s'y mettre.", ["S","Spécifique"]); if(!alive())return;
+  const s = await ask([...P.spec, ...(P.spec.includes("Garder comme ça")?[]:["Garder comme ça"])], "Ex. pour un voyage au Japon"); if(!alive())return;
+  if (s!=="Garder comme ça") { draft.title = `${draft.title} ${s.charAt(0).toLowerCase()+s.slice(1)}`; setD("spec", cap(s), "S"); }
+  else setD("spec", "Tel quel", "S");
+
+  if (kind==="permis") {
+    await say("Un permis, ça se mesure en étapes. Je te propose celles-ci, tu pourras les modifier ensuite.", ["M","Mesurable"]); if(!alive())return;
+    draft.kind="steps"; setD("steps", P.steps.map(t=>({t,done:false})), "M", "étapes ajoutées");
+    await ask(["Parfait","Je les ajusterai plus tard"], ""); if(!alive())return;
+  } else if (draft.target) {
+    await say(`Ta cible, c'est ${fmtNum(draft.target)} ${draft.unit}. On garde ça ?`, ["M","Mesurable"]); setD("target", draft.target, "M", `${fmtNum(draft.target)} ${draft.unit}`); if(!alive())return;
+    const m = await ask(["Oui","Changer le chiffre"], ""); if(!alive())return;
+    if (m!=="Oui") { await say("Quel chiffre alors ?"); const n=parseQty(await ask([], "Ex. 2500")); if(!alive())return; if(n) setD("target", n.n, "M", `${fmtNum(n.n)} ${draft.unit}`); }
+  } else {
+    await say("Comment tu sauras que c'est atteint ? Donne-moi un chiffre avec son unité, ou choisis de le suivre par étapes.", ["M","Mesurable"]); if(!alive())return;
+    const r = await ask(["10 séances","20 heures","Plutôt par étapes"], "Ex. 30 séances"); if(!alive())return;
+    if (/tapes/.test(r)) {
+      await say("D'accord. Écris les grandes étapes, séparées par des virgules. Trois ou quatre suffisent."); if(!alive())return;
+      const st = (await ask([], "Ex. choisir, m'inscrire, commencer")).split(/[,;\n]/).map(x=>cap(x.trim())).filter(Boolean); if(!alive())return;
+      draft.kind="steps"; setD("steps", (st.length?st:["Première étape"]).map(t=>({t,done:false})), "M", "étapes ajoutées");
+    } else { const n=parseQty(r); draft.target = n ? n.n : 10; draft.unit = (n && n.u) || "fois"; setD("target", draft.target, "M", `${fmtNum(draft.target)} ${draft.unit}`); }
+  }
+
+  let months;
+  if (draft.kind==="steps") {
+    await say("Combien de temps tu peux y consacrer par semaine, de façon réaliste ?", ["A","Atteignable"]); if(!alive())return;
+    const r = await ask(["1 heure","2 à 3 heures","Plus de 3 heures"], ""); if(!alive())return;
+    months = r.startsWith("1") ? 8 : r.startsWith("2") ? 5 : 3;
+    setD("rate", `${r} par semaine`, "A");
+    await say(`Avec ${r.toLowerCase()} par semaine, on peut viser environ ${months} mois. C'est jouable.`); if(!alive())return;
+  } else {
+    await say(P.rateQ, ["A","Atteignable"]); if(!alive())return;
+    const r = parseQty(await ask(P.rate, "Ex. 200")); if(!alive())return;
+    const per = r && r.n>0 ? r.n : Math.max(1, draft.target/12);
+    months = Math.max(1, Math.ceil(draft.target/per));
+    setD("rate", `≈ ${fmtNum(per)} ${draft.unit} par mois`, "A");
+    await say(months>24 ? `À ce rythme, il faudrait environ ${months} mois. C'est un long chemin, et c'est OK : on pourra le découper en étapes intermédiaires.` : `À ce rythme, tu y arrives en ${months} mois environ. C'est jouable.`); if(!alive())return;
+  }
+
+  await say("Pourquoi c'est important pour toi ? Je te le rappellerai les jours où la motivation baisse.", ["R","Pertinent"]); if(!alive())return;
+  const w = await ask(P.why, "Ex. me sentir libre"); if(!alive())return;
+  setD("why", cap(w), "R");
+
+  const due = isoOf(new Date(Date.now()+months*30.4*DAY));
+  await say(`Je te propose le ${fmtLong(due)} comme date d'arrivée. Ça te va ?`, ["T","Temporel"]); if(!alive())return;
+  const t = await ask(["Parfait","Laisse-moi 3 mois de plus","Pas de date pour l'instant"], ""); if(!alive())return;
+  if (t.startsWith("Parfait")) { draft.due=due; setD("dueTxt", fmtLong(due), "T"); }
+  else if (t.startsWith("Laisse")) { const d2=isoOf(new Date(new Date(due+"T12:00:00").getTime()+91*DAY)); draft.due=d2; setD("dueTxt", fmtLong(d2), "T"); }
+  else { draft.due=null; setD("dueTxt","Sans échéance","T"); }
+
+  if (draft.kind==="steps") { await say(`On commence par « ${draft.steps[0].t} ». Quelle est la toute première petite action pour ça, faisable en moins de 15 minutes ?`, ["★","Démarrer"]); }
+  else await say("Dernière question, la plus importante pour démarrer : quelle est la toute première petite action, faisable en moins de 15 minutes ?", ["★","Démarrer"]);
+  if(!alive())return;
+  const f = await ask(P.first, "Ex. ouvrir un livret"); if(!alive())return;
+  setD("next", cap(f), "next");
+
+  const g = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), createdAt:new Date().toISOString(), log:[],
+    title:draft.title, cat:draft.cat, icon:draft.icon, kind:draft.kind, spec:draft.spec==="Tel quel"?"":draft.spec, rate:draft.rate, why:draft.why, due:draft.due||null, next:draft.next};
+  if (g.kind==="steps") g.steps=draft.steps; else { g.target=draft.target; g.unit=draft.unit; g.start=0; g.current=0; }
+  goals[g.id]=g; flush(); built.push(g);
+  settings.sherpaSeen=true; saveSettings();
+  draft=null; lastTxt=""; renderPlan();
+  await say("Ton plan est prêt. Je l'ai rangé dans tes objectifs."); if(!alive())return;
+  const many = total()>=3;
+  await say(many ? "Tu as déjà 3 objectifs en cours : c'est un très bon point de départ. On s'arrête là pour l'instant ?" : "On en ajoute un autre ? Pour commencer, je conseille d'en garder 1 à 3 maximum."); if(!alive())return;
+  const more = await ask(many ? ["Voir mes objectifs","En ajouter quand même un"] : ["Ajouter un objectif","C'est bon pour l'instant"], ""); if(!alive())return;
+  if (/jouter/.test(more)) runSherpa(false);
+  else { await say("Allez, on y va. Première petite action en vue !"); await wait(700); if(!alive())return; go(""); }
+}
+
+/* ---------- exemples ---------- */
+function loadDemo(){
+  const ago=d=>new Date(Date.now()-d*DAY).toISOString(), inD=d=>isoOf(new Date(Date.now()+d*DAY));
+  [
+    {id:"ex1",demo:true,title:"Exemple · Courir 300 km",why:"Me sentir en forme cet été",spec:"Pour être en forme cet été",rate:"≈ 25 km par mois",cat:"Sport",kind:"num",start:0,target:300,current:142,unit:"km",next:"Préparer mes affaires de course ce soir",createdAt:ago(150),due:inD(150),log:[{d:inD(-9),v:8},{d:inD(-5),v:10},{d:inD(-2),v:6}]},
+    {id:"ex2",demo:true,title:"Exemple · Épargner 3 000 €",cat:"Finances",kind:"num",start:0,target:3000,current:900,unit:"€",createdAt:ago(120),due:inD(60),log:[{d:inD(-30),v:300}]},
+    {id:"ex3",demo:true,title:"Exemple · Obtenir le permis",icon:"directions_car",why:"Être autonome pour aller au travail",cat:"Perso",kind:"steps",createdAt:ago(40),due:inD(80),steps:[{t:"S'inscrire en auto-école",done:true},{t:"Réussir le code",done:true},{t:"Réserver 20 h de conduite",done:false},{t:"Passer l'examen",done:false}],log:[{d:inD(-20),step:"S'inscrire en auto-école"},{d:inD(-4),step:"Réussir le code"}]},
+    {id:"ex4",demo:true,title:"Exemple · Lire 5 livres",cat:"Apprentissage",kind:"num",start:0,target:5,current:5,unit:"livres",createdAt:ago(200),doneAt:ago(30),log:[{d:inD(-30),v:1}]}
+  ].forEach(g=>{ goals[g.id]=g; });
+  settings.sherpaSeen=true; saveSettings(); flush(); render();
+}
+
+/* ---------- démarrage ---------- */
+applySettings();
+if (!Object.keys(goals).length && settings.sherpa && !settings.sherpaSeen && !location.hash) location.replace("#sherpa");
+render();
+if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
